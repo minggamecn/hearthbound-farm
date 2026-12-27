@@ -7,8 +7,10 @@ import { dirname, join } from 'node:path';
 const root = join(import.meta.dirname, '..');
 export const SITE = 'https://minggamecn.github.io/hearthbound-farm/';
 const ORIGINAL = 'https://minggamecn.github.io/hearthbound-site/';
+// The App Store country each language links to. The game isn't in mainland China's store, so zh-Hans uses the US one.
+const STOREFRONTS = { en: 'us', de: 'de', fr: 'fr', es: 'mx', 'pt-BR': 'br', ja: 'jp', ko: 'kr', 'zh-Hans': 'us', 'zh-Hant': 'tw' };
 const storesFor = lang => [
-  ['App Store', `https://apps.apple.com/${lang === 'zh-Hant' ? 'tw' : 'us'}/app/hearthbound-colony-sim/id6846942795`],
+  ['App Store', `https://apps.apple.com/${STOREFRONTS[lang]}/app/hearthbound-colony-sim/id6846942795`],
   ['Google Play', 'https://play.google.com/store/apps/details?id=com.mz.htbd']
 ];
 export const LANGS = [
