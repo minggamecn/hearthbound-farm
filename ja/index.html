@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearthbound: Farm Town Builder | 自分で考える村を、育てよう</title>
+  <meta name="description" content="iPhone、iPad、Android向けの3D村づくりゲーム。畑と家の場所を決めると、村人は自分で仕事を選び、アイデアを持ってきます。最初の1年は無料です。">
+  <link rel="canonical" href="https://minggamecn.github.io/hearthbound-farm/ja/">
+  <link rel="alternate" hreflang="en" href="https://minggamecn.github.io/hearthbound-farm/">
+  <link rel="alternate" hreflang="de" href="https://minggamecn.github.io/hearthbound-farm/de/">
+  <link rel="alternate" hreflang="fr" href="https://minggamecn.github.io/hearthbound-farm/fr/">
+  <link rel="alternate" hreflang="es" href="https://minggamecn.github.io/hearthbound-farm/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://minggamecn.github.io/hearthbound-farm/pt-br/">
+  <link rel="alternate" hreflang="ja" href="https://minggamecn.github.io/hearthbound-farm/ja/">
+  <link rel="alternate" hreflang="ko" href="https://minggamecn.github.io/hearthbound-farm/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://minggamecn.github.io/hearthbound-farm/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://minggamecn.github.io/hearthbound-farm/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://minggamecn.github.io/hearthbound-farm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hearthbound: Farm Town Builder | 自分で考える村を、育てよう">
+  <meta property="og:description" content="iPhone、iPad、Android向けの3D村づくりゲーム。畑と家の場所を決めると、村人は自分で仕事を選び、アイデアを持ってきます。最初の1年は無料です。">
+  <meta property="og:url" content="https://minggamecn.github.io/hearthbound-farm/ja/">
+  <meta property="og:image" content="https://minggamecn.github.io/hearthbound-farm/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#142828">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/title-ja.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../languages.js" defer></script>
+  <script src="../village.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main-content">本文へ移動</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="./" aria-current="page"><img src="../assets/icon-96.png" width="44" height="44" alt=""><span>Hearthbound<small>Farm Town Builder</small></span></a>
+  <nav aria-label="メインメニュー">
+    <a href="#summer">最初の1年</a>
+    <a href="#free">無料で遊べる範囲</a>
+    <a href="support/">サポート</a>
+    <details class="languages">
+      <summary aria-label="言語 · 日本語"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>日本語</span></summary>
+      <div class="language-options">
+        <a lang="en" hreflang="en" href="../?lang=en">English</a>
+        <a lang="de" hreflang="de" href="../de/">Deutsch</a>
+        <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+        <a lang="es" hreflang="es" href="../es/">Español</a>
+        <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português (Brasil)</a>
+        <a lang="ja" hreflang="ja" href="../ja/" aria-current="page">日本語</a>
+        <a lang="ko" hreflang="ko" href="../ko/">한국어</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title" data-frames="../assets/hero/">
+    <div class="stage">
+      <picture><source srcset="../assets/hero/summer.avif" type="image/avif"><img src="../assets/hero/summer.webp" width="1920" height="1080" alt="緑の谷に建つ赤い屋根の木組みの家々。小川に木の橋が架かり、牧草地に羊がいる。" fetchpriority="high"></picture>
+      <canvas width="1280" height="720" hidden></canvas>
+    </div>
+    <form class="turner panel" hidden>
+      <fieldset>
+        <legend class="visually-hidden">季節</legend>
+        <label><input type="radio" name="season" value="summer" checked><span>夏</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>秋</span></label>
+        <label><input type="radio" name="season" value="winter"><span>冬</span></label>
+        <label><input type="radio" name="season" value="spring"><span>春</span></label>
+      </fieldset>
+      <label class="turn"><span>村を回す</span><input type="range" name="turn" min="0" max="350" step="10" value="0" aria-valuetext="0°"></label>
+    </form>
+    <div class="hero-copy wrap">
+      <h1 id="hero-title">自分で考える村を、育てよう。</h1>
+      <div>
+        <p class="lead">畑と家の場所を決めるのはあなた。そこに暮らす人たちは、自分で仕事を選び、思いついたことを相談し、雪が降る前に支度を終えようと働きます。</p>
+        <p class="status">iPhone、iPad、Androidで近日登場</p>
+        <p class="actions"><a class="button gold" href="#summer">最初の1年を見る</a><a class="link" href="#original">2D版を遊ぶ</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene split summer" id="summer" aria-labelledby="summer-title">
+    <figure class="picture rise">
+      <picture><source srcset="../assets/rise/0.avif" type="image/avif"><img src="../assets/rise/0.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/1.avif" type="image/avif"><img src="../assets/rise/1.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/2.avif" type="image/avif"><img src="../assets/rise/2.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/3.avif" type="image/avif"><img src="../assets/rise/3.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/4.avif" type="image/avif"><img src="../assets/rise/4.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/5.avif" type="image/avif"><img src="../assets/rise/5.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="shown"><source srcset="../assets/rise/6.avif" type="image/avif"><img src="../assets/rise/6.webp" width="1600" height="900" alt="最初の畑のそばで、入植者たちが木組みの家を建てている。" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>1日目 · 夏1日目</span><time>16:24</time></p>
+      <h2 id="summer-title">まずは、屋根のある家を。</h2>
+      <p>手つかずの谷に着いた3人には、寝る場所もありません。あなたが場所を選ぶと、朝のうちに杭を打ち、昼には骨組みを立て、夕食前に屋根をふき終えます。</p>
+      <form class="clock panel" hidden data-times="9:45,10:39,12:11,13:24,15:02,15:50,16:24" data-stages="基礎|床|骨組み|壁|屋根|仕上げ|完成">
+        <label><span>完成</span><input type="range" name="stage" min="0" max="6" value="6" aria-label="時刻"></label>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="scene people" id="people" aria-labelledby="people-title">
+    <div class="wrap pair">
+      <div class="text">
+        <h2 id="people-title">タップすれば、何をしているのか、なぜなのかがわかる。</h2>
+        <p>仕事を割り振る必要はありません。村人は得意なこと、気分、村に足りないものを考えて、自分で動きます。急ぎの用があるときだけ、誰かに頼みましょう。</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/settler-ja.avif" type="image/avif"><img src="../assets/ui/settler-ja.webp" width="1440" height="810" alt="ゲーム内のRaviの画面。顔、性格、今している研究が表示されている。" loading="lazy" decoding="async"></picture>
+    </div>
+    <ul class="glimpses">
+      <li><picture><source srcset="../assets/library.avif" type="image/avif"><img src="../assets/library.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>古い運河を測量していたRavi。今は図書室で研究しています。</p></li>
+      <li><picture><source srcset="../assets/meal.avif" type="image/avif"><img src="../assets/meal.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>温かい食事をとるAnaと、広間を手入れするMarek。</p></li>
+      <li><picture><source srcset="../assets/bridge.avif" type="image/avif"><img src="../assets/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>橋の上で出会ったRuthとTomas。</p></li>
+      <li><picture><source srcset="../assets/stone.avif" type="image/avif"><img src="../assets/stone.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>木柵の外で石を割るAldricとRavi。</p></li>
+    </ul>
+  </section>
+
+  <section class="scene wide autumn" id="autumn" aria-labelledby="autumn-title">
+    <figure class="picture"><picture><source srcset="../assets/flock.avif" type="image/avif"><img src="../assets/flock.webp" width="2000" height="1000" alt="秋の小川のほとり、柵で囲った牧草地に羊と鶏がいる。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>16日目 · 秋1日目</span></p>
+      <h2 id="autumn-title">この収穫で、冬を越す。</h2></div>
+      <p>穀物は倉へ、肉は燻製小屋へ。鶏と羊とヤギは卵や羊毛やチーズをくれますが、草がなくなると穀物を食べます。浅瀬に立ち寄る隊商は、村で作った品を買い、種や地図を売ってくれます。</p>
+    </div>
+  </section>
+
+  <section class="scene wide night" id="night" aria-labelledby="night-title">
+    <figure class="picture"><picture><source srcset="../assets/fight.avif" type="image/avif"><img src="../assets/fight.webp" width="2000" height="1000" alt="夜、灯りのついた作業場と橋の間で、村人たちが赤いマントの略奪者4人と向き合っている。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="currentColor"/></svg><span>29日目 · 秋14日目</span><time>20:12</time></p>
+      <h2 id="night-title">ある夜、略奪者が橋を渡ってくる。</h2></div>
+      <p>狙いは食料か、家畜か、それとも家に火を放つことか。知らせが届いてから、備える時間はあります。戦いが始まると時間の流れがゆるやかになり、戦況を見ながら仲間を集めたり、退かせたりできます。</p>
+    </div>
+    <div class="wrap pair flip">
+      <div class="text">
+        <h3>そのあと、Raviが思いつく。</h3>
+        <p>家々を木柵で囲みたい。どこに建てるかも、木材がいくついるかも、もう計算済みです。承認するか、あとにするか、却下するかはあなた次第。</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/ideas-ja.avif" type="image/avif"><img src="../assets/ui/ideas-ja.webp" width="1440" height="810" alt="ゲーム内のRaviの提案。門つきの木柵、費用は木材404。承認、あとで、却下のボタンがある。" loading="lazy" decoding="async"></picture>
+    </div>
+  </section>
+
+  <section class="scene wide winter" id="winter" aria-labelledby="winter-title">
+    <figure class="picture"><picture><source srcset="../assets/winter.avif" type="image/avif"><img src="../assets/winter.webp" width="2000" height="1000" alt="雪に覆われた木柵の中の村。暖かい家のまわりだけ地面が見えている。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6m0-9.6L3.8 16.8M9.5 4.5 12 7l2.5-2.5m-5 15L12 17l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>31日目 · 冬1日目</span></p>
+      <h2 id="winter-title">そして、雪が降る。</h2></div>
+      <p>春まで作物は育ちません。頼りは蓄えた食料だけ。どの炉にも薪がいります。寒い部屋で眠ると、病気になるかもしれません。最初の冬は15日間続きます。</p>
+    </div>
+  </section>
+
+  <section class="scene split spring" id="spring" aria-labelledby="spring-title">
+    <figure class="picture"><picture><source srcset="../assets/mist.avif" type="image/avif"><img src="../assets/mist.webp" width="2000" height="1000" alt="花咲く木々と岩の間、霧が始まる場所に立つTavi。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>46日目 · 春1日目</span></p>
+      <h2 id="spring-title">春、地図が広がる。</h2>
+      <p>偵察に出るたび、霧が少しずつ晴れていきます。谷の外の遺跡に仲間を送り、専用のマップで現地の様子を見守りましょう。荷物に入る分だけ、戦利品を持ち帰ります。</p>
+    </div></div>
+    <div class="wrap"><picture class="device"><source srcset="../assets/ui/region-ja.avif" type="image/avif"><img src="../assets/ui/region-ja.webp" width="1440" height="810" alt="ゲーム内の探索マップ。村のそばの遺跡が選ばれている。" loading="lazy" decoding="async"></picture></div>
+  </section>
+
+  <section class="scene wide everyone" id="everyone" aria-labelledby="everyone-title">
+    <figure class="picture"><picture><source srcset="../assets/everyone.avif" type="image/avif"><img src="../assets/everyone.webp" width="2000" height="875" alt="木柵の前の草地に、村人15人が並んでいる。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <h2 id="everyone-title">出会える仲間は42人。</h2>
+      <p>一人ひとりに名前と過去と夢があります。友だちになり、けんかをし、結婚し、別れを悼む。その歩みは村の年代記に残ります。この15人は、写真のためにじっとしてくれました。</p>
+    </div>
+  </section>
+
+  <section class="valleys" id="valleys" aria-labelledby="valleys-title">
+    <div class="wrap">
+      <h2 id="valleys-title">4つの谷、3つの結末。</h2>
+      <ul>
+        <li><picture><source srcset="../assets/valley-vale.avif" type="image/avif"><img src="../assets/valley-vale.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>緑の谷</h3><p>豊かな草地と穏やかな冬。誰もがここから始めます。</p></li>
+        <li><picture><source srcset="../assets/valley-highlands.avif" type="image/avif"><img src="../assets/valley-highlands.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>松の高地</h3><p>冬は長く、狼も早く現れます。良質な木材と、凍らない温泉があります。</p></li>
+        <li><picture><source srcset="../assets/valley-flats.avif" type="image/avif"><img src="../assets/valley-flats.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>塩の平原</h3><p>畑には井戸が必要で、熱波にも焼かれます。そのぶん塩がよく売れます。</p></li>
+        <li><picture><source srcset="../assets/valley-fen.avif" type="image/avif"><img src="../assets/valley-fen.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>泥の沼地</h3><p>土はどこよりも豊か。ただし、沼があふれるまでは。</p></li>
+      </ul>
+      <p class="endings">町を築くか、古い灯台に再び火をともすか、荷船を造って春の増水に乗り旅立つか。この村で得たものを一つ、次の村へ持っていけます。</p>
+    </div>
+  </section>
+
+  <section class="free" id="free" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="free-title">最初の1年は無料。</h2>
+        <p>どの開拓地も、最初の夏から最初の冬の終わりまで無料で遊べます。通常の速さで約3時間です。その先は一度の購入で、この開拓地もこれからの開拓地もすべて続けられます。広告なし、定期購入なし、アカウント登録なし。</p>
+        <p class="status">iPhone、iPad、Androidで近日登場</p>
+      </div>
+      <dl class="panel">
+        <div><dt>対応機種</dt><dd>iOS 15以降のiPhoneとiPad、Android 7.0以降</dd></div>
+        <div><dt>画面</dt><dd>横画面。3D表示と、平面の2Dマップ</dd></div>
+        <div><dt>セーブ</dt><dd>開拓地を3つまで端末に保存。通信は不要です。</dd></div>
+        <div><dt>設定</dt><dd>文字の大きさ、左手モード、動きを減らす、振動、省電力</dd></div>
+        <div><dt>言語</dt><dd><span lang="en">English</span>, <span lang="de">Deutsch</span>, <span lang="fr">Français</span>, <span lang="es">Español</span>, <span lang="pt-BR">Português (Brasil)</span>, <span lang="ja">日本語</span>, <span lang="ko">한국어</span>, <span lang="zh-Hans">简体中文</span>, <span lang="zh-Hant">繁體中文</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="original" id="original" aria-labelledby="original-title">
+    <div class="wrap">
+      <div>
+        <h2 id="original-title">待ちきれない方へ。</h2>
+        <p>2D版の Hearthbound は配信中です。同じ谷を手描き風の絵で楽しめます。縦画面なので片手で遊べます。</p>
+      </div>
+      <p class="actions">
+        <a class="button" href="https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795">App Store</a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.mz.htbd">Google Play</a>
+        <a class="link" href="https://minggamecn.github.io/hearthbound-site/ja/">2D版について</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Hearthbound: Farm Town Builder</p>
+    <nav aria-label="サポートと規約">
+      <a href="support/">サポート</a>
+      <a href="privacy/">プライバシーポリシー</a>
+      <a href="terms/">利用規約</a>
+      <a href="#top">ページの先頭へ</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

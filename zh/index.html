@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearthbound: Farm Town Builder | 这座小镇，自己有主意</title>
+  <meta name="description" content="iPhone、iPad 和 Android 上的 3D 农场小镇建造游戏。田地和房子由你规划，村民自己挑活干，还会来找你出主意。第一年免费。">
+  <link rel="canonical" href="https://minggamecn.github.io/hearthbound-farm/zh/">
+  <link rel="alternate" hreflang="en" href="https://minggamecn.github.io/hearthbound-farm/">
+  <link rel="alternate" hreflang="de" href="https://minggamecn.github.io/hearthbound-farm/de/">
+  <link rel="alternate" hreflang="fr" href="https://minggamecn.github.io/hearthbound-farm/fr/">
+  <link rel="alternate" hreflang="es" href="https://minggamecn.github.io/hearthbound-farm/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://minggamecn.github.io/hearthbound-farm/pt-br/">
+  <link rel="alternate" hreflang="ja" href="https://minggamecn.github.io/hearthbound-farm/ja/">
+  <link rel="alternate" hreflang="ko" href="https://minggamecn.github.io/hearthbound-farm/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://minggamecn.github.io/hearthbound-farm/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://minggamecn.github.io/hearthbound-farm/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://minggamecn.github.io/hearthbound-farm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hearthbound: Farm Town Builder | 这座小镇，自己有主意">
+  <meta property="og:description" content="iPhone、iPad 和 Android 上的 3D 农场小镇建造游戏。田地和房子由你规划，村民自己挑活干，还会来找你出主意。第一年免费。">
+  <meta property="og:url" content="https://minggamecn.github.io/hearthbound-farm/zh/">
+  <meta property="og:image" content="https://minggamecn.github.io/hearthbound-farm/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#142828">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/title-zh.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../languages.js" defer></script>
+  <script src="../village.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="./" aria-current="page"><img src="../assets/icon-96.png" width="44" height="44" alt=""><span>Hearthbound<small>Farm Town Builder</small></span></a>
+  <nav aria-label="主导航">
+    <a href="#summer">第一年</a>
+    <a href="#free">免费内容</a>
+    <a href="support/">帮助与联系</a>
+    <details class="languages">
+      <summary aria-label="语言 · 简体中文"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>简体中文</span></summary>
+      <div class="language-options">
+        <a lang="en" hreflang="en" href="../?lang=en">English</a>
+        <a lang="de" hreflang="de" href="../de/">Deutsch</a>
+        <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+        <a lang="es" hreflang="es" href="../es/">Español</a>
+        <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português (Brasil)</a>
+        <a lang="ja" hreflang="ja" href="../ja/">日本語</a>
+        <a lang="ko" hreflang="ko" href="../ko/">한국어</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/" aria-current="page">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title" data-frames="../assets/hero/">
+    <div class="stage">
+      <picture><source srcset="../assets/hero/summer.avif" type="image/avif"><img src="../assets/hero/summer.webp" width="1920" height="1080" alt="绿色山谷里一片红屋顶的木屋，旁边有小溪、木桥，牧场里有羊。" fetchpriority="high"></picture>
+      <canvas width="1280" height="720" hidden></canvas>
+    </div>
+    <form class="turner panel" hidden>
+      <fieldset>
+        <legend class="visually-hidden">季节</legend>
+        <label><input type="radio" name="season" value="summer" checked><span>夏季</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>秋季</span></label>
+        <label><input type="radio" name="season" value="winter"><span>冬季</span></label>
+        <label><input type="radio" name="season" value="spring"><span>春季</span></label>
+      </fieldset>
+      <label class="turn"><span>转动村庄</span><input type="range" name="turn" min="0" max="350" step="10" value="0" aria-valuetext="0°"></label>
+    </form>
+    <div class="hero-copy wrap">
+      <h1 id="hero-title">这座小镇，自己有主意。</h1>
+      <div>
+        <p class="lead">田地和房子由你规划。住在那里的人自己挑活干，有了想法会来找你商量，还得赶在下雪前把一切备好。</p>
+        <p class="status">即将登陆 iPhone、iPad 和 Android</p>
+        <p class="actions"><a class="button gold" href="#summer">看看第一年</a><a class="link" href="#original">先玩 2D 原版</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene split summer" id="summer" aria-labelledby="summer-title">
+    <figure class="picture rise">
+      <picture><source srcset="../assets/rise/0.avif" type="image/avif"><img src="../assets/rise/0.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/1.avif" type="image/avif"><img src="../assets/rise/1.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/2.avif" type="image/avif"><img src="../assets/rise/2.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/3.avif" type="image/avif"><img src="../assets/rise/3.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/4.avif" type="image/avif"><img src="../assets/rise/4.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/5.avif" type="image/avif"><img src="../assets/rise/5.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="shown"><source srcset="../assets/rise/6.avif" type="image/avif"><img src="../assets/rise/6.webp" width="1600" height="900" alt="定居者在第一块田旁边盖木屋。" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>第1天 · 夏季第1日</span><time>16:24</time></p>
+      <h2 id="summer-title">先盖一间能住的屋。</h2>
+      <p>三位定居者来到荒野山谷，连睡觉的地方都没有。地点由你来选。他们一早打桩放线，中午立起屋架，晚饭前就能铺好屋顶。</p>
+      <form class="clock panel" hidden data-times="9:45,10:39,12:11,13:24,15:02,15:50,16:24" data-stages="地基|地板|屋架|墙壁|屋顶|收尾|完工">
+        <label><span>完工</span><input type="range" name="stage" min="0" max="6" value="6" aria-label="时间"></label>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="scene people" id="people" aria-labelledby="people-title">
+    <div class="wrap pair">
+      <div class="text">
+        <h2 id="people-title">点一下谁，就知道他在忙什么、为什么。</h2>
+        <p>你不用派活。每个人会掂量自己擅长什么、心情如何、镇上缺什么，然后自己动手。真有急事，再指派一个人去。</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/settler-zh-hans.avif" type="image/avif"><img src="../assets/ui/settler-zh-hans.webp" width="1440" height="810" alt="游戏里 Ravi 的资料页：头像、性格，以及他正在进行的研究。" loading="lazy" decoding="async"></picture>
+    </div>
+    <ul class="glimpses">
+      <li><picture><source srcset="../assets/library.avif" type="image/avif"><img src="../assets/library.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ravi 从前测量旧运河，如今在藏书室里做研究。</p></li>
+      <li><picture><source srcset="../assets/meal.avif" type="image/avif"><img src="../assets/meal.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ana 坐下来吃口热饭，Marek 还在修整大厅。</p></li>
+      <li><picture><source srcset="../assets/bridge.avif" type="image/avif"><img src="../assets/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ruth 和 Tomas 在桥上碰面。</p></li>
+      <li><picture><source srcset="../assets/stone.avif" type="image/avif"><img src="../assets/stone.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Aldric 和 Ravi 在木栅外采石头。</p></li>
+    </ul>
+  </section>
+
+  <section class="scene wide autumn" id="autumn" aria-labelledby="autumn-title">
+    <figure class="picture"><picture><source srcset="../assets/flock.avif" type="image/avif"><img src="../assets/flock.webp" width="2000" height="1000" alt="秋天的小溪边，围栏牧场里有绵羊和鸡。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>第16天 · 秋季第1日</span></p>
+      <h2 id="autumn-title">这些收成，要撑过冬天。</h2></div>
+      <p>谷物入仓，肉送进熏房。鸡、绵羊和山羊会给你鸡蛋、羊毛和奶酪，草没了就要吃你的谷物。商队会在渡口停下，收购镇上做的东西，也卖种子和地图。</p>
+    </div>
+  </section>
+
+  <section class="scene wide night" id="night" aria-labelledby="night-title">
+    <figure class="picture"><picture><source srcset="../assets/fight.avif" type="image/avif"><img src="../assets/fight.webp" width="2000" height="1000" alt="夜里，村民在亮着灯的工坊和木桥之间与四名红斗篷劫掠者对峙。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="currentColor"/></svg><span>第29天 · 秋季第14日</span><time>20:12</time></p>
+      <h2 id="night-title">一天夜里，劫掠者过了桥。</h2></div>
+      <p>他们可能冲着粮食来，也可能要赶走牲畜，或者放火烧屋。好在会先收到警报，你有时间准备。一打起来，时间就会放慢，你可以看清战况，召集人手，或者叫大家撤回来。</p>
+    </div>
+    <div class="wrap pair flip">
+      <div class="text">
+        <h3>打完之后，Ravi 有了个主意。</h3>
+        <p>他想绕着房子修一圈木栅，修在哪里、要用多少木头，都已经算好了。批准、以后再说，还是驳回，由你决定。</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/ideas-zh-hans.avif" type="image/avif"><img src="../assets/ui/ideas-zh-hans.webp" width="1440" height="810" alt="游戏里 Ravi 的提议：一圈带门的木栅，需要 404 木材，下面有批准、以后再说和不要的按钮。" loading="lazy" decoding="async"></picture>
+    </div>
+  </section>
+
+  <section class="scene wide winter" id="winter" aria-labelledby="winter-title">
+    <figure class="picture"><picture><source srcset="../assets/winter.avif" type="image/avif"><img src="../assets/winter.webp" width="2000" height="1000" alt="木栅围着的村庄盖满了雪，只有暖和的房子周围露出地面。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6m0-9.6L3.8 16.8M9.5 4.5 12 7l2.5-2.5m-5 15L12 17l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>第31天 · 冬季第1日</span></p>
+      <h2 id="winter-title">然后，下雪了。</h2></div>
+      <p>开春之前什么都不长。全镇靠存粮过日子，每个炉子都要烧柴。睡在冷屋里，第二天可能会生病。第一个冬天有十五天。</p>
+    </div>
+  </section>
+
+  <section class="scene split spring" id="spring" aria-labelledby="spring-title">
+    <figure class="picture"><picture><source srcset="../assets/mist.avif" type="image/avif"><img src="../assets/mist.webp" width="2000" height="1000" alt="Tavi 站在开花的树和岩石之间，前面就是迷雾。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>第46天 · 春季第1日</span></p>
+      <h2 id="spring-title">春天来了，地图也变大了。</h2>
+      <p>每次探路，迷雾都会退开一点。派一队人去山谷外的遗迹，在那里的专属地图上看着他们行动。背包装得下多少，就带回来多少。</p>
+    </div></div>
+    <div class="wrap"><picture class="device"><source srcset="../assets/ui/region-zh-hans.avif" type="image/avif"><img src="../assets/ui/region-zh-hans.webp" width="1440" height="810" alt="游戏里的探索地图，村子旁边选中了一处遗迹。" loading="lazy" decoding="async"></picture></div>
+  </section>
+
+  <section class="scene wide everyone" id="everyone" aria-labelledby="everyone-title">
+    <figure class="picture"><picture><source srcset="../assets/everyone.avif" type="image/avif"><img src="../assets/everyone.webp" width="2000" height="875" alt="十五位村民在木栅前的草地上站成一排。" loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <h2 id="everyone-title">你可能会遇到四十二个人。</h2>
+      <p>每个人都有名字、过去和心愿。他们会交朋友、闹别扭、成家，也会为逝者伤心，这些都写进镇上的编年史。照片里这十五位，难得站着没动。</p>
+    </div>
+  </section>
+
+  <section class="valleys" id="valleys" aria-labelledby="valleys-title">
+    <div class="wrap">
+      <h2 id="valleys-title">四座山谷，三种结局。</h2>
+      <ul>
+        <li><picture><source srcset="../assets/valley-vale.avif" type="image/avif"><img src="../assets/valley-vale.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>青谷</h3><p>草地肥沃，冬天温和。大家都从这里开始。</p></li>
+        <li><picture><source srcset="../assets/valley-highlands.avif" type="image/avif"><img src="../assets/valley-highlands.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>松岭高地</h3><p>冬天漫长，狼来得早，但木材上好，还有从不结冰的温泉。</p></li>
+        <li><picture><source srcset="../assets/valley-flats.avif" type="image/avif"><img src="../assets/valley-flats.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>盐原</h3><p>田里得打井，热浪一来庄稼就焦。好在盐能换不少东西。</p></li>
+        <li><picture><source srcset="../assets/valley-fen.avif" type="image/avif"><img src="../assets/valley-fen.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>泥沼泽地</h3><p>土最肥，直到沼泽涨水把它淹掉。</p></li>
+      </ul>
+      <p class="endings">建起一座城镇，重新点亮古老的灯塔，或者造一艘驳船，趁春汛远行。这座镇子赢得的一样东西，会带进你的下一座。</p>
+    </div>
+  </section>
+
+  <section class="free" id="free" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="free-title">第一年免费。</h2>
+        <p>每个聚落从第一个夏天到第一个冬天结束都免费，正常速度下大约三小时。之后只需购买一次，这个聚落和以后的每个聚落都能继续玩下去。没有广告，没有订阅，也不用注册账号。</p>
+        <p class="status">即将登陆 iPhone、iPad 和 Android</p>
+      </div>
+      <dl class="panel">
+        <div><dt>支持设备</dt><dd>iOS 15 及以上的 iPhone 和 iPad，Android 7.0 及以上</dd></div>
+        <div><dt>画面</dt><dd>横屏，可选 3D 或平面 2D 地图</dd></div>
+        <div><dt>存档</dt><dd>三个聚落，保存在你的设备上。无需联网。</dd></div>
+        <div><dt>辅助设置</dt><dd>文字大小、左手模式、减少动态效果、震动反馈和省电模式</dd></div>
+        <div><dt>语言</dt><dd><span lang="en">English</span>, <span lang="de">Deutsch</span>, <span lang="fr">Français</span>, <span lang="es">Español</span>, <span lang="pt-BR">Português (Brasil)</span>, <span lang="ja">日本語</span>, <span lang="ko">한국어</span>, <span lang="zh-Hans">简体中文</span>, <span lang="zh-Hant">繁體中文</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="original" id="original" aria-labelledby="original-title">
+    <div class="wrap">
+      <div>
+        <h2 id="original-title">等不及了？</h2>
+        <p>Hearthbound 2D 原版已经上线。同一座山谷，换成手绘风格的 2D 画面，竖屏单手就能玩。</p>
+      </div>
+      <p class="actions">
+        <a class="button" href="https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795">App Store</a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.mz.htbd">Google Play</a>
+        <a class="link" href="https://minggamecn.github.io/hearthbound-site/zh/">了解 2D 原版</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Hearthbound: Farm Town Builder</p>
+    <nav aria-label="帮助与政策">
+      <a href="support/">帮助与联系</a>
+      <a href="privacy/">隐私政策</a>
+      <a href="terms/">使用条款</a>
+      <a href="#top">回到顶部</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

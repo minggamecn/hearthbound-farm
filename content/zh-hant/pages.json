@@ -1,0 +1,18 @@
+{
+  "support": {
+    "title": "說明與聯絡",
+    "description": "Hearthbound: Farm Town Builder 尚未推出。這裡先說明遊戲推出時的玩法、購買和存檔方式。如果你玩的是 2D 原版，請前往原版的說明頁面。"
+  },
+  "privacy": {
+    "title": "隱私權政策",
+    "description": "Hearthbound: Farm Town Builder 不需要遊戲帳號，沒有廣告或使用分析，也不收集個人資料。本政策說明哪些資料留在裝置上、購買完整版時 App Store 或 Google Play 如何處理資料，以及本網站的運作方式。"
+  },
+  "terms": {
+    "title": "使用條款",
+    "description": "本條款適用於遊玩 Hearthbound: Farm Town Builder 和購買完整版。安裝或遊玩即表示你同意本條款。"
+  },
+  "lost": {
+    "title": "找不到網頁",
+    "description": "網址可能已變更。"
+  }
+}

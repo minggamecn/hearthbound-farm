@@ -1,0 +1,18 @@
+{
+  "support": {
+    "title": "Ajuda",
+    "description": "Hearthbound: Farm Town Builder ainda não foi lançado. Aqui explicamos como o jogo vai funcionar no lançamento. Se você joga o Hearthbound original em 2D, use a página de ajuda dele."
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "description": "Hearthbound: Farm Town Builder não exige conta, não tem anúncios nem análise de uso e não coleta dados pessoais. Veja o que fica no dispositivo, o que a App Store ou o Google Play processa nas compras e como este site funciona."
+  },
+  "terms": {
+    "title": "Termos de uso",
+    "description": "Estes termos regem o uso de Hearthbound: Farm Town Builder e a compra do jogo completo. Ao instalar ou jogar, você os aceita."
+  },
+  "lost": {
+    "title": "Página não encontrada",
+    "description": "O endereço pode ter mudado."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "support": {
+    "title": "帮助与联系",
+    "description": "Hearthbound: Farm Town Builder 尚未上线。这里先介绍游戏上线时的玩法、购买和存档方式。如果你玩的是 2D 原版，请前往原版的帮助页面。"
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "description": "Hearthbound: Farm Town Builder 游戏和本网站如何处理信息。游戏没有账号、没有广告、没有统计分析，不收集任何个人信息。"
+  },
+  "terms": {
+    "title": "使用条款",
+    "description": "游玩 Hearthbound: Farm Town Builder 和购买完整版的条款。"
+  },
+  "lost": {
+    "title": "页面不存在",
+    "description": "网址可能已经更改。"
+  }
+}

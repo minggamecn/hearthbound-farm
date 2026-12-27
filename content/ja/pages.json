@@ -1,0 +1,18 @@
+{
+  "support": {
+    "title": "サポート",
+    "description": "Hearthbound: Farm Town Builder はまだ発売されていません。ここでは、発売時の遊び方や購入のしくみをご案内します。2D版の Hearthbound については、そちらのサポートページをご覧ください。"
+  },
+  "privacy": {
+    "title": "プライバシーポリシー",
+    "description": "Hearthbound: Farm Town Builderにはアカウント、広告、アクセス解析がなく、ゲームは個人情報を収集しません。端末に残る情報、購入時にApp StoreまたはGoogle Playが扱う情報、このサイトの仕組みについて説明します。"
+  },
+  "terms": {
+    "title": "利用規約",
+    "description": "本規約はHearthbound: Farm Town Builderのプレイと完全版の購入に適用されます。ゲームをインストールまたはプレイすると、本規約に同意したことになります。"
+  },
+  "lost": {
+    "title": "ページが見つかりません",
+    "description": "アドレスが変わった可能性があります。"
+  }
+}

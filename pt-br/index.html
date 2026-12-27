@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearthbound: Farm Town Builder | Uma vila com ideias próprias</title>
+  <meta name="description" content="Um jogo de vila agrícola em 3D para iPhone, iPad e Android. Você planeja as roças e as casas; os colonos escolhem o próprio trabalho e trazem ideias. O primeiro ano é grátis.">
+  <link rel="canonical" href="https://minggamecn.github.io/hearthbound-farm/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://minggamecn.github.io/hearthbound-farm/">
+  <link rel="alternate" hreflang="de" href="https://minggamecn.github.io/hearthbound-farm/de/">
+  <link rel="alternate" hreflang="fr" href="https://minggamecn.github.io/hearthbound-farm/fr/">
+  <link rel="alternate" hreflang="es" href="https://minggamecn.github.io/hearthbound-farm/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://minggamecn.github.io/hearthbound-farm/pt-br/">
+  <link rel="alternate" hreflang="ja" href="https://minggamecn.github.io/hearthbound-farm/ja/">
+  <link rel="alternate" hreflang="ko" href="https://minggamecn.github.io/hearthbound-farm/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://minggamecn.github.io/hearthbound-farm/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://minggamecn.github.io/hearthbound-farm/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://minggamecn.github.io/hearthbound-farm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hearthbound: Farm Town Builder | Uma vila com ideias próprias">
+  <meta property="og:description" content="Um jogo de vila agrícola em 3D para iPhone, iPad e Android. Você planeja as roças e as casas; os colonos escolhem o próprio trabalho e trazem ideias. O primeiro ano é grátis.">
+  <meta property="og:url" content="https://minggamecn.github.io/hearthbound-farm/pt-br/">
+  <meta property="og:image" content="https://minggamecn.github.io/hearthbound-farm/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#142828">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../languages.js" defer></script>
+  <script src="../village.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="./" aria-current="page"><img src="../assets/icon-96.png" width="44" height="44" alt=""><span>Hearthbound<small>Farm Town Builder</small></span></a>
+  <nav aria-label="Navegação principal">
+    <a href="#summer">O primeiro ano</a>
+    <a href="#free">O que é grátis</a>
+    <a href="support/">Ajuda</a>
+    <details class="languages">
+      <summary aria-label="Idioma · Português (Brasil)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Português</span></summary>
+      <div class="language-options">
+        <a lang="en" hreflang="en" href="../?lang=en">English</a>
+        <a lang="de" hreflang="de" href="../de/">Deutsch</a>
+        <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+        <a lang="es" hreflang="es" href="../es/">Español</a>
+        <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/" aria-current="page">Português (Brasil)</a>
+        <a lang="ja" hreflang="ja" href="../ja/">日本語</a>
+        <a lang="ko" hreflang="ko" href="../ko/">한국어</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title" data-frames="../assets/hero/">
+    <div class="stage">
+      <picture><source srcset="../assets/hero/summer.avif" type="image/avif"><img src="../assets/hero/summer.webp" width="1920" height="1080" alt="Uma vila de casas de madeira com telhados vermelhos em um vale verde, com um riacho, uma ponte de madeira e ovelhas no pasto." fetchpriority="high"></picture>
+      <canvas width="1280" height="720" hidden></canvas>
+    </div>
+    <form class="turner panel" hidden>
+      <fieldset>
+        <legend class="visually-hidden">Estação</legend>
+        <label><input type="radio" name="season" value="summer" checked><span>Verão</span></label>
+        <label><input type="radio" name="season" value="autumn"><span>Outono</span></label>
+        <label><input type="radio" name="season" value="winter"><span>Inverno</span></label>
+        <label><input type="radio" name="season" value="spring"><span>Primavera</span></label>
+      </fieldset>
+      <label class="turn"><span>Gire a vila</span><input type="range" name="turn" min="0" max="350" step="10" value="0" aria-valuetext="0°"></label>
+    </form>
+    <div class="hero-copy wrap">
+      <h1 id="hero-title">Uma vila com ideias próprias.</h1>
+      <div>
+        <p class="lead">Você planeja as roças e as casas. Quem mora ali escolhe o próprio trabalho, conta suas ideias e tenta deixar tudo pronto antes da neve.</p>
+        <p class="status">Em breve para iPhone, iPad e Android</p>
+        <p class="actions"><a class="button gold" href="#summer">Percorra o primeiro ano</a><a class="link" href="#original">Jogue o original em 2D</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene split summer" id="summer" aria-labelledby="summer-title">
+    <figure class="picture rise">
+      <picture><source srcset="../assets/rise/0.avif" type="image/avif"><img src="../assets/rise/0.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/1.avif" type="image/avif"><img src="../assets/rise/1.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/2.avif" type="image/avif"><img src="../assets/rise/2.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/3.avif" type="image/avif"><img src="../assets/rise/3.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/4.avif" type="image/avif"><img src="../assets/rise/4.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="../assets/rise/5.avif" type="image/avif"><img src="../assets/rise/5.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="shown"><source srcset="../assets/rise/6.avif" type="image/avif"><img src="../assets/rise/6.webp" width="1600" height="900" alt="Colonos constroem uma casa de madeira ao lado da primeira roça." loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dia 1 · Verão 1</span><time>16:24</time></p>
+      <h2 id="summer-title">Primeiro, um teto.</h2>
+      <p>Três colonos chegam a um vale selvagem sem ter onde dormir. Você escolhe o lugar. De manhã eles fincam as estacas, ao meio-dia erguem a estrutura e antes do jantar terminam o telhado.</p>
+      <form class="clock panel" hidden data-times="9:45,10:39,12:11,13:24,15:02,15:50,16:24" data-stages="Fundação|Piso|Estrutura|Paredes|Telhado|Acabamento|Pronta">
+        <label><span>Pronta</span><input type="range" name="stage" min="0" max="6" value="6" aria-label="Hora do dia"></label>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="scene people" id="people" aria-labelledby="people-title">
+    <div class="wrap pair">
+      <div class="text">
+        <h2 id="people-title">Toque em alguém para ver o que está fazendo e por quê.</h2>
+        <p>Você nunca distribui listas de tarefas. Cada colono pesa o que sabe fazer, como se sente e do que a vila precisa, e põe mãos à obra. Quando algo não pode esperar, designe alguém para cuidar disso.</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/settler-pt-br.avif" type="image/avif"><img src="../assets/ui/settler-pt-br.webp" width="1440" height="810" alt="A ficha de Ravi no jogo: retrato, traços e um aviso do que ele está pesquisando." loading="lazy" decoding="async"></picture>
+    </div>
+    <ul class="glimpses">
+      <li><picture><source srcset="../assets/library.avif" type="image/avif"><img src="../assets/library.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ravi media os antigos canais. Agora estuda na biblioteca.</p></li>
+      <li><picture><source srcset="../assets/meal.avif" type="image/avif"><img src="../assets/meal.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ana faz uma refeição quente enquanto Marek trabalha no salão.</p></li>
+      <li><picture><source srcset="../assets/bridge.avif" type="image/avif"><img src="../assets/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Ruth e Tomas se encontram na ponte.</p></li>
+      <li><picture><source srcset="../assets/stone.avif" type="image/avif"><img src="../assets/stone.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></picture><p>Aldric e Ravi quebram pedra do lado de fora da paliçada.</p></li>
+    </ul>
+  </section>
+
+  <section class="scene wide autumn" id="autumn" aria-labelledby="autumn-title">
+    <figure class="picture"><picture><source srcset="../assets/flock.avif" type="image/avif"><img src="../assets/flock.webp" width="2000" height="1000" alt="Ovelhas e galinhas em um pasto cercado à beira do riacho no outono." loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dia 16 · Outono 1</span></p>
+      <h2 id="autumn-title">A colheita precisa durar.</h2></div>
+      <p>O grão vai para o estoque e a carne para o defumadouro. Galinhas, ovelhas e cabras dão ovos, lã e queijo, e comem seu grão quando o capim acaba. No vau param caravanas que compram o que a vila produz e vendem sementes e mapas.</p>
+    </div>
+  </section>
+
+  <section class="scene wide night" id="night" aria-labelledby="night-title">
+    <figure class="picture"><picture><source srcset="../assets/fight.avif" type="image/avif"><img src="../assets/fight.webp" width="2000" height="1000" alt="À noite, moradores enfrentam quatro saqueadores de capas vermelhas entre uma oficina iluminada e a ponte." loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="currentColor"/></svg><span>Dia 29 · Outono 14</span><time>20:12</time></p>
+      <h2 id="night-title">Certa noite, saqueadores cruzam a ponte.</h2></div>
+      <p>Eles podem querer sua comida ou seu rebanho, ou pôr fogo em uma casa. Um aviso dá tempo para se preparar. Quando a luta começa, o tempo fica mais lento para você acompanhar, reunir seus combatentes ou chamá-los de volta.</p>
+    </div>
+    <div class="wrap pair flip">
+      <div class="text">
+        <h3>Depois, Ravi tem uma ideia.</h3>
+        <p>Ele quer uma paliçada em volta das casas, e já sabe por onde ela passa e quanta madeira vai gastar. Aprove, deixe para depois ou recuse.</p>
+      </div>
+      <picture class="device"><source srcset="../assets/ui/ideas-pt-br.avif" type="image/avif"><img src="../assets/ui/ideas-pt-br.webp" width="1440" height="810" alt="A ideia de Ravi no jogo: uma paliçada com portões por 404 de madeira, com botões para aprovar, deixar para depois ou recusar." loading="lazy" decoding="async"></picture>
+    </div>
+  </section>
+
+  <section class="scene wide winter" id="winter" aria-labelledby="winter-title">
+    <figure class="picture"><picture><source srcset="../assets/winter.avif" type="image/avif"><img src="../assets/winter.webp" width="2000" height="1000" alt="A vila coberta de neve dentro da paliçada, com o chão descoberto em volta das casas aquecidas." loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <div><p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6m0-9.6L3.8 16.8M9.5 4.5 12 7l2.5-2.5m-5 15L12 17l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dia 31 · Inverno 1</span></p>
+      <h2 id="winter-title">Então vem a neve.</h2></div>
+      <p>Nada cresce até a primavera. A vila vive do que guardou, e toda lareira precisa de lenha. Quem dorme no frio pode acordar doente. O primeiro inverno dura quinze dias.</p>
+    </div>
+  </section>
+
+  <section class="scene split spring" id="spring" aria-labelledby="spring-title">
+    <figure class="picture"><picture><source srcset="../assets/mist.avif" type="image/avif"><img src="../assets/mist.webp" width="2000" height="1000" alt="Tavi entre árvores floridas e pedras, onde a névoa começa." loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap"><div class="text">
+      <p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dia 46 · Primavera 1</span></p>
+      <h2 id="spring-title">A primavera abre o mapa.</h2>
+      <p>Cada exploração empurra a névoa um pouco mais para longe. Envie um grupo às ruínas além do vale e acompanhe tudo em um mapa só delas. O grupo traz para casa o que couber nas mochilas.</p>
+    </div></div>
+    <div class="wrap"><picture class="device"><source srcset="../assets/ui/region-pt-br.avif" type="image/avif"><img src="../assets/ui/region-pt-br.webp" width="1440" height="810" alt="O mapa de exploração do jogo, com uma ruína selecionada ao lado da vila." loading="lazy" decoding="async"></picture></div>
+  </section>
+
+  <section class="scene wide everyone" id="everyone" aria-labelledby="everyone-title">
+    <figure class="picture"><picture><source srcset="../assets/everyone.avif" type="image/avif"><img src="../assets/everyone.webp" width="2000" height="875" alt="Quinze moradores em fila na grama, em frente à paliçada." loading="lazy" decoding="async"></picture></figure>
+    <div class="wrap text">
+      <h2 id="everyone-title">Você pode conhecer quarenta e duas pessoas.</h2>
+      <p>Cada uma tem um nome, um passado e um sonho. Elas fazem amizade, brigam, se casam e sofrem perdas, e a crônica da vila guarda a história. Estas quinze toparam ficar paradas para a foto.</p>
+    </div>
+  </section>
+
+  <section class="valleys" id="valleys" aria-labelledby="valleys-title">
+    <div class="wrap">
+      <h2 id="valleys-title">Quatro vales. Três finais.</h2>
+      <ul>
+        <li><picture><source srcset="../assets/valley-vale.avif" type="image/avif"><img src="../assets/valley-vale.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>Vale Verde</h3><p>Bons campos e invernos amenos. Todo mundo começa aqui.</p></li>
+        <li><picture><source srcset="../assets/valley-highlands.avif" type="image/avif"><img src="../assets/valley-highlands.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>Serra dos Pinheiros</h3><p>Invernos longos e lobos que chegam cedo, com ótima madeira e fontes termais que nunca congelam.</p></li>
+        <li><picture><source srcset="../assets/valley-flats.avif" type="image/avif"><img src="../assets/valley-flats.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>Planícies do Sal</h3><p>As roças precisam de poços, e as ondas de calor as castigam. O sal rende bastante.</p></li>
+        <li><picture><source srcset="../assets/valley-fen.avif" type="image/avif"><img src="../assets/valley-fen.webp" width="1120" height="560" alt="" loading="lazy" decoding="async"></picture><h3>Brejo Fundo</h3><p>O solo mais rico de todos, até o brejo alagar tudo.</p></li>
+      </ul>
+      <p class="endings">Funde uma cidade, reacenda o antigo farol ou construa uma barcaça e parta com a cheia da primavera. Sua próxima vila começa com algo que esta conquistou.</p>
+    </div>
+  </section>
+
+  <section class="free" id="free" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="free-title">O primeiro ano é grátis.</h2>
+        <p>Toda colônia é grátis do primeiro verão ao fim do primeiro inverno, cerca de três horas em velocidade normal. Depois, uma única compra abre o resto do jogo para esta colônia e todas as próximas. Sem anúncios, sem assinatura, sem conta.</p>
+        <p class="status">Em breve para iPhone, iPad e Android</p>
+      </div>
+      <dl class="panel">
+        <div><dt>Aparelhos</dt><dd>iPhone e iPad com iOS 15 ou posterior, e Android 7.0 ou posterior</dd></div>
+        <div><dt>Visual</dt><dd>Na horizontal, em 3D ou em um mapa 2D plano</dd></div>
+        <div><dt>Partidas</dt><dd>Três colônias salvas no seu aparelho. Sem precisar de internet.</dd></div>
+        <div><dt>Conforto</dt><dd>Tamanho do texto, modo canhoto, menos movimento, vibração e economia de bateria</dd></div>
+        <div><dt>Idiomas</dt><dd><span lang="en">English</span>, <span lang="de">Deutsch</span>, <span lang="fr">Français</span>, <span lang="es">Español</span>, <span lang="pt-BR">Português (Brasil)</span>, <span lang="ja">日本語</span>, <span lang="ko">한국어</span>, <span lang="zh-Hans">简体中文</span>, <span lang="zh-Hant">繁體中文</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="original" id="original" aria-labelledby="original-title">
+    <div class="wrap">
+      <div>
+        <h2 id="original-title">Não quer esperar?</h2>
+        <p>O Hearthbound original já está disponível. O mesmo vale, pintado em 2D e na vertical, para jogar com uma mão só.</p>
+      </div>
+      <p class="actions">
+        <a class="button" href="https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795">App Store</a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.mz.htbd">Google Play</a>
+        <a class="link" href="https://minggamecn.github.io/hearthbound-site/pt-br/">Conheça o jogo original</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Hearthbound: Farm Town Builder</p>
+    <nav aria-label="Ajuda e políticas">
+      <a href="support/">Ajuda</a>
+      <a href="privacy/">Política de privacidade</a>
+      <a href="terms/">Termos de uso</a>
+      <a href="#top">Voltar ao topo</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
