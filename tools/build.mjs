@@ -7,8 +7,8 @@ import { dirname, join } from 'node:path';
 const root = join(import.meta.dirname, '..');
 export const SITE = 'https://minggamecn.github.io/hearthbound-farm/';
 const ORIGINAL = 'https://minggamecn.github.io/hearthbound-site/';
-const STORES = [
-  ['App Store', 'https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795'],
+const storesFor = lang => [
+  ['App Store', `https://apps.apple.com/${lang === 'zh-Hant' ? 'tw' : 'us'}/app/hearthbound-colony-sim/id6846942795`],
   ['Google Play', 'https://play.google.com/store/apps/details?id=com.mz.htbd']
 ];
 export const LANGS = [
@@ -80,7 +80,7 @@ function date(t, day, season, n, icon, time = '') {
   return `<p class="date"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg><span>${text}</span>${time && `<time>${time}</time>`}</p>`;
 }
 
-const stores = () => STORES.map(([name, href]) => `<a class="button" href="${href}">${name}</a>`).join('\n        ');
+const stores = lang => storesFor(lang).map(([name, href]) => `<a class="button" href="${href}">${name}</a>`).join('\n        ');
 const TIMES = ['9:45', '10:39', '12:11', '13:24', '15:02', '15:50', '16:24'];
 const SEASONS = ['summer', 'autumn', 'winter', 'spring'];
 
@@ -238,7 +238,7 @@ function homePage([lang, dir]) {
         <p>${t.original.p}</p>
       </div>
       <p class="actions">
-        ${stores()}
+        ${stores(lang)}
         <a class="link" href="${original}">${t.original.site}</a>
       </p>
     </div>
